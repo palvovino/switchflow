@@ -1,0 +1,11 @@
+[
+  {
+    "version": "1.4.1",
+    "date": "2026-12-17",
+    "notes": [
+      "New: switch between the SwitchFlow and Blender keymaps with Ctrl+Alt+Shift+M, or the SwitchFlow | Blender switch at the top right.",
+      "Your keymap choice is remembered after Blender restarts.",
+      "First public release: Maya hotkeys and navigation, marking menus with an editor, hotbox, shelf tabs, Channel Box, apply-then-tweak popups for extrude and bevel, and the SwitchFlow Midnight and Graphite looks."
+    ]
+  }
+]

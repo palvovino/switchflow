@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SwitchFlow: Maya-style workflow for Blender</title>
+<meta name="description" content="SwitchFlow gives Blender the hotkeys, marking menus, hotbox, shelf and Channel Box Maya artists already know. Free download for Blender 5.">
+<meta property="og:title" content="SwitchFlow: Maya-style workflow for Blender">
+<meta property="og:description" content="Maya hotkeys, marking menus and hotbox for Blender, using Blender's own tools.">
+<meta property="og:image" content="assets/shots/keymap-switch.jpg">
+<link rel="icon" href="assets/logo.png">
+<style>
+:root{
+  --bg:#071018; --bg2:#0b1a25; --panel:#0f2432; --line:#1d3a4c;
+  --text:#e7eef5; --muted:#93a9b9; --orange:#ff9214; --cyan:#28d2f0;
+  --radius:10px; --max:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+a{color:var(--cyan);text-decoration:none} a:hover{text-decoration:underline}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+kbd{font:600 13px "Segoe UI",sans-serif;background:#13293a;border:1px solid #2b4a60;border-bottom-width:2px;border-radius:4px;padding:1px 7px;white-space:nowrap;color:#fff}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(7,16,24,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:300;color:#fff}
+.brand img{width:30px;height:30px}
+.brand b{color:var(--orange);font-weight:600}
+nav .links{display:flex;gap:22px;margin-left:auto;font-size:15px}
+nav .links a{color:var(--muted)} nav .links a:hover{color:#fff;text-decoration:none}
+@media(max-width:720px){nav .links{display:none}}
+
+/* hero */
+.hero{padding:72px 0 40px;background:radial-gradient(1100px 500px at 75% -10%,#0f3a4d 0%,transparent 70%)}
+.hero .tag{color:var(--cyan);letter-spacing:4px;font-size:13px;font-weight:600}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.1;font-weight:300;margin:14px 0 18px;max-width:780px}
+.hero h1 b{font-weight:600;color:#fff}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:680px;margin:0 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:8px;font-weight:600;font-size:16px;border:1px solid transparent;transition:transform .12s,background .12s}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn.primary{background:var(--orange);color:#1a0d00}
+.btn.primary:hover{background:#ffa53d}
+.btn.ghost{border-color:#2d5168;color:#fff;background:#0d2230}
+.btn.ghost:hover{background:#12304a}
+.btn small{display:block;font-weight:400;font-size:12px;opacity:.8}
+.meta{margin-top:16px;color:var(--muted);font-size:14px}
+.meta b{color:#fff}
+.hero-shot{margin-top:48px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+
+/* sections */
+section{padding:72px 0;border-top:1px solid var(--line)}
+section h2{font-size:32px;font-weight:300;margin:0 0 10px}
+section h2 b{color:var(--orange);font-weight:600}
+section .sub{color:var(--muted);margin:0 0 36px;max-width:700px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card .ic{width:36px;height:36px;border-radius:8px;background:#16354a;color:var(--orange);display:grid;place-items:center;font-weight:700;margin-bottom:14px}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
+.gallery figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:zoom-in}
+.gallery figcaption{padding:12px 16px;font-size:14px;color:var(--muted)}
+.gallery figcaption b{color:#fff;display:block;font-size:15px}
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:50;padding:24px;cursor:zoom-out}
+#lightbox.open{display:grid}
+#lightbox img{max-height:92vh;border-radius:6px}
+
+/* install */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative}
+.step .badge{position:absolute;top:-11px;left:22px;background:var(--orange);color:#1a0d00;font-size:12px;font-weight:700;padding:2px 10px;border-radius:20px}
+.step h3{margin:6px 0 10px}
+.step ol{margin:0;padding-left:20px;color:var(--muted)}
+.step li{margin-bottom:6px}
+.step li b{color:#fff;font-weight:600}
+.copy{display:flex;margin-top:12px;border:1px solid #2d5168;border-radius:6px;overflow:hidden}
+.copy code{flex:1;padding:9px 12px;font-size:13px;background:#08151e;color:var(--cyan);overflow-x:auto;white-space:nowrap}
+.copy button{border:0;background:#16354a;color:#fff;padding:0 14px;cursor:pointer;font:600 13px "Segoe UI",sans-serif}
+.copy button:hover{background:#1f4862}
+.note{margin-top:22px;background:#2a1a06;border:1px solid #6a4512;border-radius:var(--radius);padding:16px 20px;color:#f3d9b6;font-size:15px}
+.note b{color:#fff}
+
+/* changelog */
+.release{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.release:last-child{border-bottom:0}
+.release .v{font-size:22px;font-weight:600;color:#fff}
+.release .d{color:var(--muted);font-size:14px}
+.release ul{margin:0;padding-left:20px;color:var(--muted)}
+.release li{margin-bottom:6px}
+.release .latest{display:inline-block;margin-top:6px;background:#103b2b;color:#6ee7b7;font-size:12px;font-weight:600;padding:2px 9px;border-radius:20px}
+.release .dl{display:inline-block;margin-top:8px;font-size:14px}
+@media(max-width:640px){.release{grid-template-columns:1fr;gap:6px}}
+
+/* author */
+.author{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.author img{width:120px;height:120px;border-radius:50%;border:3px solid var(--orange)}
+.author h3{margin:0;font-size:24px;font-weight:600}
+.author .role{color:var(--cyan);margin:2px 0 12px}
+.author p{margin:0;color:var(--muted);max-width:620px}
+
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo.png" alt=""><span>Switch<b>Flow</b></span></a>
+    <div class="links">
+      <a href="#features">Features</a>
+      <a href="#gallery">Screenshots</a>
+      <a href="#install">Install</a>
+      <a href="#updates">Updates</a>
+      <a href="#support">Support</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="tag">MAYA-STYLE WORKFLOW FOR BLENDER</div>
+    <h1>Work in Blender with the <b>hands you already have</b>.</h1>
+    <p class="lead">SwitchFlow gives Blender the hotkeys, marking menus, hotbox, shelf and Channel Box that Maya artists know by heart. Every tool underneath is Blender's own, so nothing lags and nothing breaks.</p>
+    <div class="cta">
+      <a class="btn primary" id="dl-exe" href="download/SwitchFlow-Setup.exe" download>
+        <span>Download for Windows<small>SwitchFlow Setup.exe</small></span>
+      </a>
+      <a class="btn ghost" id="dl-zip" href="extensions/maya_style-1.4.1.zip" download>
+        <span>Blender extension (.zip)<small>Any OS: drag into Blender</small></span>
+      </a>
+    </div>
+    <div class="meta">Version <b class="ver">1.4.1</b> &nbsp;·&nbsp; Blender 5.0 and newer &nbsp;·&nbsp; Free and open source (GPL-3.0)</div>
+    <div class="hero-shot"><img src="assets/shots/keymap-switch.jpg" alt="Blender with SwitchFlow: Maya-style shelf, Channel Box and the SwitchFlow | Blender keymap switch" width="1600" height="841"></div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Everything a <b>Maya</b> artist reaches for</h2>
+    <p class="sub">SwitchFlow changes how Blender feels in your hands, not what it can do. Switch back to the normal Blender keymap any time.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">⌨</div><h3>Maya hotkeys &amp; navigation</h3><p>Alt + mouse to tumble, track and dolly. Q W E R, F to frame, 1 2 3 display modes, F8 component mode, and more.</p></div>
+      <div class="card"><div class="ic">◉</div><h3>Marking menus</h3><p>Right-click for components, Shift + right-click for tools, Ctrl + right-click to convert. Menus change with the mode: modeling, sculpt, rigging, UV and graph editor.</p></div>
+      <div class="card"><div class="ic">✎</div><h3>Marking Menu Editor</h3><p>Build your own menus: pick any tool for any compass slot and save them. They come back every time you open Blender.</p></div>
+      <div class="card"><div class="ic">▦</div><h3>Hotbox</h3><p>Hold Space for a hotbox with views, create menus, workspaces and every Blender menu, a tap away.</p></div>
+      <div class="card"><div class="ic">☰</div><h3>Shelf tabs &amp; Channel Box</h3><p>Polygons, Curves, Sculpting, Rigging, Animation, Rendering, FX and VFX shelves, plus a Channel Box with the last tool's settings.</p></div>
+      <div class="card"><div class="ic">↻</div><h3>Apply, then tweak</h3><p>Ctrl+E extrude and Ctrl+B bevel apply straight away, then open a popup so you can adjust the settings, the way Maya does.</p></div>
+      <div class="card"><div class="ic">⇄</div><h3>One-key keymap switch</h3><p><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>M</kbd>, or the switch at the top right, flips between SwitchFlow and plain Blender.</p></div>
+      <div class="card"><div class="ic">◐</div><h3>Two SwitchFlow looks</h3><p>Midnight and Graphite themes with a clean Segoe UI font. A familiar layout with a look of its own.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <h2>See it <b>in Blender</b></h2>
+    <p class="sub">Click any picture to see it full size.</p>
+    <div class="gallery">
+      <figure><img loading="lazy" src="assets/shots/marking-menu.jpg" alt="" width="1600" height="841"><figcaption><b>Modeling marking menu</b>Shift + right-click in Edit Mode.</figcaption></figure>
+      <figure><img loading="lazy" src="assets/shots/hotbox.jpg" alt="" width="1600" height="841"><figcaption><b>Hotbox</b>Hold Space anywhere in the viewport.</figcaption></figure>
+      <figure><img loading="lazy" src="assets/shots/bevel.jpg" alt="" width="1600" height="841"><figcaption><b>Bevel, then tweak</b>Settings stay in the Channel Box under Last Tool.</figcaption></figure>
+      <figure><img loading="lazy" src="assets/shots/mm-editor.jpg" alt="" width="1600" height="841"><figcaption><b>Marking Menu Editor</b>Put any tool in any slot.</figcaption></figure>
+      <figure><img loading="lazy" src="assets/shots/midnight.jpg" alt="" width="1600" height="841"><figcaption><b>SwitchFlow Midnight</b>The default look.</figcaption></figure>
+      <figure><img loading="lazy" src="assets/shots/graphite.jpg" alt="" width="1600" height="841"><figcaption><b>SwitchFlow Graphite</b>A neutral grey look.</figcaption></figure>
+      <figure><img loading="lazy" src="assets/shots/sculpt.jpg" alt="" width="1600" height="841"><figcaption><b>Sculpting</b>Blender's sculpt brushes with Maya-style controls.</figcaption></figure>
+      <figure><img loading="lazy" src="assets/shots/welcome.jpg" alt="" width="1600" height="841"><figcaption><b>Welcome panel</b>Opens on first start with the key shortcuts.</figcaption></figure>
+      <figure><img loading="lazy" src="assets/shots/installer.jpg" alt="" width="1000" height="620"><figcaption><b>SwitchFlow Setup</b>Finds every Blender on your PC and installs in one click.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Install in <b>a minute</b></h2>
+    <p class="sub">Pick one way. All three give you the same SwitchFlow.</p>
+    <div class="steps">
+      <div class="step"><span class="badge">EASIEST · WINDOWS</span>
+        <h3>Setup app</h3>
+        <ol>
+          <li><a href="download/SwitchFlow-Setup.exe" download>Download SwitchFlow Setup.exe</a>.</li>
+          <li>Open it. It finds every Blender 5 on your PC.</li>
+          <li>Click <b>Install</b>, then start Blender.</li>
+        </ol>
+        <p style="color:var(--muted);font-size:14px;margin:12px 0 0">When you install a new Blender version later, Setup adds SwitchFlow to it on its own the next time you sign in to Windows.</p>
+      </div>
+      <div class="step"><span class="badge">ANY OS</span>
+        <h3>Drag and drop</h3>
+        <ol>
+          <li><a class="zip-link" href="extensions/maya_style-1.4.1.zip" download>Download the .zip</a>. Don't unzip it.</li>
+          <li>Drag the .zip file into an open Blender window.</li>
+          <li>Click <b>OK</b> to install it.</li>
+        </ol>
+      </div>
+      <div class="step" id="updates"><span class="badge">AUTOMATIC UPDATES</span>
+        <h3>Get updates inside Blender</h3>
+        <ol>
+          <li>In Blender, open <b>Edit › Preferences › Get Extensions</b>.</li>
+          <li>Open <b>Repositories</b> (top right), click <b>+</b>, then <b>Add Remote Repository</b>.</li>
+          <li>Paste this address, tick <b>Check for Updates on Startup</b>, click <b>Create</b>:</li>
+        </ol>
+        <div class="copy"><code id="repo-url">extensions/index.json</code><button id="copy-btn" type="button">Copy</button></div>
+        <ol start="4" style="margin-top:12px">
+          <li>Search <b>SwitchFlow</b> in Get Extensions and click <b>Install</b>. Blender tells you whenever a new version is out.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="note"><b>Windows says "Windows protected your PC"?</b> SwitchFlow Setup is new and not code-signed yet, so SmartScreen warns about it. Click <b>More info</b>, then <b>Run anyway</b>. Or use the .zip, which needs no installer.</div>
+  </div>
+</section>
+
+<section id="changelog">
+  <div class="wrap">
+    <h2>What's <b>new</b></h2>
+    <p class="sub">Every SwitchFlow release. The download buttons above always give you the newest one.</p>
+    <div id="releases">
+      <div class="release"><div><div class="v">1.4.1</div><div class="d">2026-12-17</div><span class="latest">Latest</span></div>
+        <ul><li>New: switch between the SwitchFlow and Blender keymaps with Ctrl+Alt+Shift+M, or the SwitchFlow | Blender switch at the top right.</li><li>Your keymap choice is remembered after Blender restarts.</li><li>First public release.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="support">
+  <div class="wrap">
+    <h2>Feedback &amp; <b>support</b></h2>
+    <p class="sub">Found a bug or have an idea? Tell me. Screenshots help a lot.</p>
+    <div class="cta" style="margin-bottom:56px">
+      <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeuEL2U-yW70tacj6xAGiJPhHEjIvyJzNVVzCtQZf-V69BcgA/viewform" target="_blank" rel="noopener">Send feedback or report a bug</a>
+      <a class="btn ghost" href="mailto:vinothanimation@gmail.com?subject=SwitchFlow">Email vinothanimation@gmail.com</a>
+    </div>
+    <div class="author">
+      <img src="assets/portrait_round.png" alt="Vinoth R">
+      <div>
+        <h3>Vinoth R</h3>
+        <div class="role">VFX Director &amp; AI Engineer</div>
+        <p>I built SwitchFlow so Maya artists can move to Blender without relearning their hands. It stays free, and every update lands on this page first.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Vinoth R · SwitchFlow is free software under GPL-3.0-or-later.</span>
+    <span>Maya is a trademark of Autodesk, Inc. SwitchFlow is not made by or affiliated with Autodesk or the Blender Foundation.</span>
+  </div>
+</footer>
+
+<div id="lightbox"><img alt=""></div>
+
+<script>
+// Address for Blender's "Add Remote Repository", based on where this page is hosted.
+const repoUrl = new URL('extensions/index.json', location.href).href;
+document.getElementById('repo-url').textContent = repoUrl;
+document.getElementById('copy-btn').onclick = async e => {
+  try { await navigator.clipboard.writeText(repoUrl); e.target.textContent = 'Copied'; }
+  catch { e.target.textContent = 'Select & copy'; }
+  setTimeout(() => e.target.textContent = 'Copy', 1800);
+};
+
+// Lightbox
+const lb = document.getElementById('lightbox');
+document.querySelectorAll('.gallery img').forEach(img => img.onclick = () => { lb.firstElementChild.src = img.src; lb.classList.add('open'); });
+lb.onclick = () => lb.classList.remove('open');
+addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+// Latest version and download link come from the same feed Blender reads.
+fetch('extensions/index.json').then(r => r.json()).then(feed => {
+  const p = feed.data.find(x => x.id === 'maya_style'); if (!p) return;
+  const zip = new URL(p.archive_url, new URL('extensions/', location.href)).href;
+  document.querySelectorAll('.ver').forEach(el => el.textContent = p.version);
+  document.querySelectorAll('#dl-zip, .zip-link').forEach(a => a.href = zip);
+}).catch(() => {});
+
+// Release history
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+fetch('changelog.json').then(r => r.json()).then(list => {
+  document.getElementById('releases').innerHTML = list.map((r, i) => `
+    <div class="release"><div><div class="v">${esc(r.version)}</div><div class="d">${esc(r.date)}</div>
+      ${i === 0 ? '<span class="latest">Latest</span>' : `<a class="dl" href="download/maya_style-${esc(r.version)}.zip" download>Download ${esc(r.version)}</a>`}</div>
+      <ul>${r.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>`).join('');
+}).catch(() => {});
+</script>
+</body>
+</html>
