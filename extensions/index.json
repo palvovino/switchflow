@@ -8,7 +8,7 @@
       "id": "maya_style",
       "name": "SwitchFlow - Maya-Style Workflow",
       "tagline": "Maya hotkeys, marking menus and hotbox for Blender",
-      "version": "1.4.1",
+      "version": "1.5.0",
       "type": "add-on",
       "maintainer": "Vinoth R <vinothanimation@gmail.com>",
       "license": [
@@ -22,9 +22,9 @@
         "User Interface",
         "3D View"
       ],
-      "archive_url": "./maya_style-1.4.1.zip",
-      "archive_size": 195880,
-      "archive_hash": "sha256:e43cf8a85a295b381d41038a4e3d0a571c3363f5b7bbabf59e756a902fe2f8e9"
+      "archive_url": "./maya_style-1.5.0.zip",
+      "archive_size": 226356,
+      "archive_hash": "sha256:7d9e7e7dd94ccaa36f8373a7a34ef37cb2b3e41a1ff30d43413666a5aeab22af"
     }
   ]
 }
