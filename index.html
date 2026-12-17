@@ -61,6 +61,8 @@ section .sub{color:var(--muted);margin:0 0 36px;max-width:700px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
 .card h3{margin:0 0 6px;font-size:18px}
 .card p{margin:0;color:var(--muted);font-size:15px}
+.card.new{border-color:#6a4512;background:linear-gradient(160deg,#1d2a20 0%,var(--panel) 60%)}
+.badge-new{font-size:11px;font-weight:700;background:var(--orange);color:#1a0d00;padding:1px 7px;border-radius:20px;vertical-align:middle;margin-left:4px}
 .card .ic{width:36px;height:36px;border-radius:8px;background:#16354a;color:var(--orange);display:grid;place-items:center;font-weight:700;margin-bottom:14px}
 
 /* gallery */
@@ -133,11 +135,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       <a class="btn primary" id="dl-exe" href="download/SwitchFlow-Setup.exe" download>
         <span>Download for Windows<small>SwitchFlow Setup.exe</small></span>
       </a>
-      <a class="btn ghost" id="dl-zip" href="extensions/maya_style-1.4.1.zip" download>
+      <a class="btn ghost" id="dl-zip" href="extensions/maya_style-1.5.0.zip" download>
         <span>Blender extension (.zip)<small>Any OS: drag into Blender</small></span>
       </a>
     </div>
-    <div class="meta">Version <b class="ver">1.4.1</b> &nbsp;·&nbsp; Blender 5.0 and newer &nbsp;·&nbsp; Free and open source (GPL-3.0)</div>
+    <div class="meta">Version <b class="ver">1.5.0</b> &nbsp;·&nbsp; Blender 5.0 and newer &nbsp;·&nbsp; Free and open source (GPL-3.0)</div>
     <div class="hero-shot"><img src="assets/shots/keymap-switch.jpg" alt="Blender with SwitchFlow: Maya-style shelf, Channel Box and the SwitchFlow | Blender keymap switch" width="1600" height="841"></div>
   </div>
 </header>
@@ -147,6 +149,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <h2>Everything a <b>Maya</b> artist reaches for</h2>
     <p class="sub">SwitchFlow changes how Blender feels in your hands, not what it can do. Switch back to the normal Blender keymap any time.</p>
     <div class="grid">
+      <div class="card new"><div class="ic">✔</div><h3>Asset Check <span class="badge-new">NEW</span></h3><p>One click finds flipped normals, n-gons, non-manifold edges, overlapping vertices and UVs, unapplied scale, missing textures and unsafe names. Fix All Safe cleans them; everything else has Select and Fix.</p></div>
       <div class="card"><div class="ic">⌨</div><h3>Maya hotkeys &amp; navigation</h3><p>Alt + mouse to tumble, track and dolly. Q W E R, F to frame, 1 2 3 display modes, F8 component mode, and more.</p></div>
       <div class="card"><div class="ic">◉</div><h3>Marking menus</h3><p>Right-click for components, Shift + right-click for tools, Ctrl + right-click to convert. Menus change with the mode: modeling, sculpt, rigging, UV and graph editor.</p></div>
       <div class="card"><div class="ic">✎</div><h3>Marking Menu Editor</h3><p>Build your own menus: pick any tool for any compass slot and save them. They come back every time you open Blender.</p></div>
@@ -164,6 +167,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <h2>See it <b>in Blender</b></h2>
     <p class="sub">Click any picture to see it full size.</p>
     <div class="gallery">
+      <figure><img loading="lazy" src="assets/shots/asset-check.jpg" alt="" width="1600" height="841"><figcaption><b>Asset Check</b>The Check tab in the sidebar: every problem with Select and Fix.</figcaption></figure>
       <figure><img loading="lazy" src="assets/shots/marking-menu.jpg" alt="" width="1600" height="841"><figcaption><b>Modeling marking menu</b>Shift + right-click in Edit Mode.</figcaption></figure>
       <figure><img loading="lazy" src="assets/shots/hotbox.jpg" alt="" width="1600" height="841"><figcaption><b>Hotbox</b>Hold Space anywhere in the viewport.</figcaption></figure>
       <figure><img loading="lazy" src="assets/shots/bevel.jpg" alt="" width="1600" height="841"><figcaption><b>Bevel, then tweak</b>Settings stay in the Channel Box under Last Tool.</figcaption></figure>
@@ -194,7 +198,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       <div class="step"><span class="badge">ANY OS</span>
         <h3>Drag and drop</h3>
         <ol>
-          <li><a class="zip-link" href="extensions/maya_style-1.4.1.zip" download>Download the .zip</a>. Don't unzip it.</li>
+          <li><a class="zip-link" href="extensions/maya_style-1.5.0.zip" download>Download the .zip</a>. Don't unzip it.</li>
           <li>Drag the .zip file into an open Blender window.</li>
           <li>Click <b>OK</b> to install it.</li>
         </ol>
@@ -221,7 +225,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <h2>What's <b>new</b></h2>
     <p class="sub">Every SwitchFlow release. The download buttons above always give you the newest one.</p>
     <div id="releases">
-      <div class="release"><div><div class="v">1.4.1</div><div class="d">2026-12-17</div><span class="latest">Latest</span></div>
+      <div class="release"><div><div class="v">1.5.0</div><div class="d">2026-12-17</div><span class="latest">Latest</span></div>
         <ul><li>New: switch between the SwitchFlow and Blender keymaps with Ctrl+Alt+Shift+M, or the SwitchFlow | Blender switch at the top right.</li><li>Your keymap choice is remembered after Blender restarts.</li><li>First public release.</li></ul></div>
     </div>
   </div>

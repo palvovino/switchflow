@@ -1,11 +1,21 @@
 [
-  {
-    "version": "1.4.1",
-    "date": "2026-12-17",
-    "notes": [
-      "New: switch between the SwitchFlow and Blender keymaps with Ctrl+Alt+Shift+M, or the SwitchFlow | Blender switch at the top right.",
-      "Your keymap choice is remembered after Blender restarts.",
-      "First public release: Maya hotkeys and navigation, marking menus with an editor, hotbox, shelf tabs, Channel Box, apply-then-tweak popups for extrude and bevel, and the SwitchFlow Midnight and Graphite looks."
-    ]
-  }
+    {
+        "version":  "1.5.0",
+        "date":  "2026-12-17",
+        "notes":  [
+                      "New: Asset Check, a sidebar tab (N \u003e Check) that finds 20 common asset problems and fixes most with one click",
+                      "Finds flipped normals, n-gons, holes, loose and overlapping geometry, UV overlaps, unapplied scale and mirroring, empty material slots, unsafe names, missing textures and unused data",
+                      "Fix All Safe never changes how a good model looks: anything risky is skipped and the reason is listed",
+                      "Fast on big scenes: a million triangles check in about 3 seconds"
+                  ]
+    },
+    {
+        "version":  "1.4.1",
+        "date":  "2026-12-17",
+        "notes":  [
+                      "New: switch between the SwitchFlow and Blender keymaps with Ctrl+Alt+Shift+M, or the SwitchFlow | Blender switch at the top right.",
+                      "Your keymap choice is remembered after Blender restarts.",
+                      "First public release: Maya hotkeys and navigation, marking menus with an editor, hotbox, shelf tabs, Channel Box, apply-then-tweak popups for extrude and bevel, and the SwitchFlow Midnight and Graphite looks."
+                  ]
+    }
 ]
