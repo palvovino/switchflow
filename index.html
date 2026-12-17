@@ -135,7 +135,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       <a class="btn primary" id="dl-exe" href="download/SwitchFlow-Setup.exe" download>
         <span>Download for Windows<small>SwitchFlow Setup.exe</small></span>
       </a>
-      <a class="btn ghost" id="dl-zip" href="extensions/maya_style-1.5.0.zip" download>
+      <a class="btn ghost" id="dl-zip" href="extensions/maya_style-1.5.0.zip?repository=./index.json&amp;blender_version_min=5.0.0" download>
         <span>Blender extension (.zip)<small>Any OS: drag into Blender</small></span>
       </a>
       <a class="btn ghost" href="download/SwitchFlow-User-Guide.pdf" target="_blank" rel="noopener">
@@ -201,10 +201,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       <div class="step"><span class="badge">ANY OS</span>
         <h3>Drag and drop</h3>
         <ol>
-          <li><a class="zip-link" href="extensions/maya_style-1.5.0.zip" download>Download the .zip</a>. Don't unzip it.</li>
+          <li><a class="zip-link" href="extensions/maya_style-1.5.0.zip?repository=./index.json&amp;blender_version_min=5.0.0" download>Download the .zip</a>. Don't unzip it.</li>
           <li>Drag the .zip file into an open Blender window.</li>
           <li>Click <b>OK</b> to install it.</li>
         </ol>
+        <p style="color:var(--muted);font-size:14px;margin:12px 0 0">Or drag the download button from this page straight into Blender. The first time, Blender asks to add the SwitchFlow repository: click <b>Add Repository...</b>, then <b>Create</b>, and drag the button in again. SwitchFlow installs and from then on updates itself.</p>
       </div>
       <div class="step" id="updates"><span class="badge">AUTOMATIC UPDATES</span>
         <h3>Get updates inside Blender</h3>
@@ -282,7 +283,8 @@ addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('
 // Latest version and download link come from the same feed Blender reads.
 fetch('extensions/index.json').then(r => r.json()).then(feed => {
   const p = feed.data.find(x => x.id === 'maya_style'); if (!p) return;
-  const zip = new URL(p.archive_url, new URL('extensions/', location.href)).href;
+  const zip = new URL(p.archive_url, new URL('extensions/', location.href)).href.split('?')[0] +
+    '?repository=./index.json' + (p.blender_version_min ? '&blender_version_min=' + encodeURIComponent(p.blender_version_min) : '');
   document.querySelectorAll('.ver').forEach(el => el.textContent = p.version);
   document.querySelectorAll('#dl-zip, .zip-link').forEach(a => a.href = zip);
 }).catch(() => {});
